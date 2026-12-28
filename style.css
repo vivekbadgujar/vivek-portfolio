@@ -19,7 +19,7 @@ nav{height:84px;font-size:15px}
 .label,figcaption,small{font:12px/1.5 Consolas,monospace;letter-spacing:1.45px;text-transform:uppercase;color:var(--orange)}
 .status{display:flex;align-items:center;gap:13px;color:#dedede}
 .status:before{content:'';width:8px;height:8px;background:#76e9a1;box-shadow:0 0 0 5px #66ee9920;border-radius:50%;margin-left:5px}
-h1{font-size:clamp(76px,8.85vw,132px);line-height:.9;letter-spacing:-.083em;margin:32px 0 28px -.05em}
+h1{font-size:clamp(76px,8.85vw,132px);line-height:.9;letter-spacing:-.058em;margin:32px 0 28px -.05em}
 .intro h2{font-size:clamp(23px,2.1vw,34px);letter-spacing:-.04em;font-weight:500;color:var(--orange)}
 p{line-height:1.65;color:var(--muted);margin:14px 0 24px}
 .intro p{max-width:435px;font-size:clamp(16px,1.23vw,19px);margin-bottom:31px}
@@ -30,7 +30,7 @@ p{line-height:1.65;color:var(--muted);margin:14px 0 24px}
 .primary:hover{background:#ff925a;color:black;transform:translateY(-2px)}
 svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round}
 figure{position:relative;height:100%;min-height:420px;background:radial-gradient(ellipse,#ff540912,transparent 70%)}
-canvas{position:absolute;top:-6%;width:107%;height:106%;left:-3.5%;cursor:grab;touch-action:pan-y}
+canvas{position:absolute;top:-7%;width:107%;height:98%;left:-3.5%;cursor:grab;touch-action:pan-y}
 canvas:active{cursor:grabbing}
 .marks{position:absolute;top:2%;width:100%;font:20px monospace;color:#646466;pointer-events:none}
 i{float:right;font-style:normal}
@@ -88,9 +88,12 @@ nav{height:66px}.talk{margin-left:auto;padding:9px 16px}#menu{display:block;marg
 #hero{padding:45px 0 22px}.intro p{max-width:440px}h1{font-size:clamp(62px,18vw,98px);margin:25px 0}
 .actions a{font-size:14px;height:48px;gap:9px}
 figure{height:min(91vw,460px);min-height:280px}
-canvas{height:99%;top:-3%}
+canvas{height:90%;top:-3%}
 .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 4px;padding:27px 0}
 strong{font-size:clamp(12px,3.35vw,16px);gap:5px}
 strong svg,em{width:20px;height:20px}em{font-size:12px;line-height:25px}
 .block{padding:60px 0}.grid{gap:50px}.row{gap:12px}#copy{margin-left:0}footer{font-size:13px;gap:12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none}}
+
+@media(max-width:360px){.actions a{padding:0 12px}.actions{gap:7px}}
+
