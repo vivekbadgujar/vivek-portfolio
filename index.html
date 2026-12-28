@@ -15,12 +15,36 @@
 <div class="ticker" aria-hidden="true"><div><b>Full-stack</b> GameOn Esports　 •　 <b>Data analytics</b> Excel Analytics　 •　 <b>Mobile</b> Om Finance　 •　 <b>Internship</b> Radhe Infotech　 •　 <b>Web development</b> Zidio Development　 •　 <b>Full-stack</b> GameOn Esports　 •　 <b>Data analytics</b> Excel Analytics　 •　 <b>Mobile</b> Om Finance　 •　 <b>Internship</b> Radhe Infotech　 •　 <b>Web development</b> Zidio Development　 •　 <b>Full-stack</b> GameOn Esports　 •　 <b>Data analytics</b> Excel Analytics　 •　 <b>Mobile</b> Om Finance　 •　 <b>Internship</b> Radhe Infotech　 •　 <b>Web development</b> Zidio Development　 •　 </div></div>
 <header><nav class="wrap">
 <a class="brand" href="#hero" aria-label="Vivek Badgujar home"><img src="mark.svg" alt="" width="52" height="40">Vivek Badgujar</a>
-<div id="links"><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></div>
+<div id="links"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a></div>
 <a class="talk" href="#contact">Contact <span>↗</span></a>
 <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation">☰</button>
 </nav></header>
 <main class="wrap">
-<section id="hero">
+<section id="hero"><div class="desk" aria-hidden="true">
+<svg viewBox="0 0 550 310" preserveAspectRatio="xMidYMid slice">
+<image href="studio.webp" width="550" height="310" preserveAspectRatio="none"/>
+<path d="M341 79L508 81L493 195L319 182Z" fill="#0b1525"/>
+<g transform="matrix(1 .046 -.174 1 342 80)" font-family="Consolas, monospace" font-size="5.1" fill="#d5e6ff">
+<path d="M0 0H164V8H0Z" fill="#203148"/>
+<text x="4" y="5.5" font-size="4" fill="#ffc67b">●  ●  ●　　analytics.py　　　×</text>
+<text x="83" y="5.5" font-size="4" fill="#a9bada">matches.csv</text>
+<text x="3" y="16" xml:space="preserve"><tspan fill="#65819b">1</tspan><tspan x="15"><tspan fill="#da9efe">import</tspan> pandas <tspan fill="#da9efe">as</tspan> pd</tspan></text>
+<text x="3" y="22.3" xml:space="preserve"><tspan fill="#65819b">2</tspan><tspan x="15"></tspan></text>
+<text x="3" y="28.6" xml:space="preserve"><tspan fill="#65819b">3</tspan><tspan x="15"><tspan fill="#7fb0c9"># Explore tournament results</tspan></tspan></text>
+<text x="3" y="34.9" xml:space="preserve"><tspan fill="#65819b">4</tspan><tspan x="15"><tspan fill="#da9efe">def</tspan> <tspan fill="#ffd187">rank_teams</tspan>(matches):</tspan></text>
+<text x="3" y="41.2" xml:space="preserve"><tspan fill="#65819b">5</tspan><tspan x="15">    totals = matches.groupby(<tspan fill="#8be2bf">"team"</tspan>)</tspan></text>
+<text x="3" y="47.5" xml:space="preserve"><tspan fill="#65819b">6</tspan><tspan x="15">    scores = totals.points.sum()</tspan></text>
+<text x="3" y="53.8" xml:space="preserve"><tspan fill="#65819b">7</tspan><tspan x="15">    <tspan fill="#da9efe">return</tspan> scores.nlargest(<tspan fill="#ffa678">5</tspan>)</tspan></text>
+<text x="3" y="60.1" xml:space="preserve"><tspan fill="#65819b">8</tspan><tspan x="15"></tspan></text>
+<text x="3" y="66.4" xml:space="preserve"><tspan fill="#65819b">9</tspan><tspan x="15">df = pd.read_csv(<tspan fill="#8be2bf">"matches.csv"</tspan>)</tspan></text>
+<text x="3" y="72.69999999999999" xml:space="preserve"><tspan fill="#65819b">10</tspan><tspan x="15">leaders = rank_teams(df)</tspan></text>
+<text x="3" y="79" xml:space="preserve"><tspan fill="#65819b">11</tspan><tspan x="15"><tspan fill="#ffd187">print</tspan>(leaders)</tspan></text>
+<path d="M57 74v6" stroke="#ffd577" stroke-width="1" class="cursor"/>
+<path d="M0 83H164" stroke="#354d67" stroke-width=".6"/>
+<text x="5" y="90" font-size="4" fill="#94acbe">TERMINAL</text>
+<text x="5" y="98" fill="#71e1b6">❯ python analytics.py</text>
+<g fill="#76bffd"><rect class="signal" style="animation-delay:-0s" x="113" y="96.92" width="3" height="2.08"/><rect class="signal" style="animation-delay:-0.31s" x="118" y="95.36" width="3" height="3.64"/><rect class="signal" style="animation-delay:-0.62s" x="123" y="92.76" width="3" height="6.24"/><rect class="signal" style="animation-delay:-0.9299999999999999s" x="128" y="94.84" width="3" height="4.16"/><rect class="signal" style="animation-delay:-1.24s" x="133" y="91.2" width="3" height="7.800000000000001"/><rect class="signal" style="animation-delay:-1.55s" x="138" y="93.8" width="3" height="5.2"/><rect class="signal" style="animation-delay:-1.8599999999999999s" x="143" y="90.16" width="3" height="8.84"/><rect class="signal" style="animation-delay:-2.17s" x="148" y="87.56" width="3" height="11.440000000000001"/><rect class="signal" style="animation-delay:-2.48s" x="153" y="90.68" width="3" height="8.32"/><rect class="signal" style="animation-delay:-2.79s" x="158" y="86" width="3" height="13"/></g>
+</g></svg></div>
 <div class="intro">
 <div class="label status">B.Tech CSE · Ahmedabad, India</div>
 <h1>Vivek Badgujar<span>.</span></h1>
@@ -39,28 +63,21 @@
 <figcaption><button id="pause" aria-label="Pause rotation">Ⅱ</button><span id="shape" aria-live="polite">01 / Torus knot</span><button id="prev" aria-label="Previous shape">←</button><button id="next" aria-label="Next shape">→</button></figcaption>
 </figure>
 </section>
-<section id="skills" aria-label="Technical skills" class="stack"><span class="label">Tech stack</span>
+<div class="stack"><span class="label">Tech stack</span>
 <strong><svg viewBox="-13 -13 26 26"><ellipse rx="12" ry="4.6"/><ellipse rx="12" ry="4.6" transform="rotate(60)"/><ellipse rx="12" ry="4.6" transform="rotate(-60)"/><circle r="1.7" fill="currentColor"/></svg>React</strong>
 <strong><em>JS</em>JavaScript</strong><strong><svg viewBox="0 0 28 30"><path d="M14 1 26 8v14L14 29 2 22V8Z M9 21V9l10 12V9"/></svg>Node.js</strong>
 <strong><svg viewBox="0 0 32 32" fill="currentColor" stroke="none"><path id="py" d="M6 15Q1 15 1 20t5 5h3v-5q0-3 4-3h7q4 0 4-4V6q0-5-8-5T8 6v3h9v2H6Q1 11 1 18ZM12 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 1 1 0-3" fill-rule="evenodd" transform="scale(.94)"/><use href="#py" transform="rotate(180 16 16)"/></svg>Python</strong>
 <strong><svg viewBox="0 0 24 32"><path fill="currentColor" d="M12 2Q-1 18 11 28L12 10 13 28Q25 18 12 2Z"/><path d="M12 28v4"/></svg>MongoDB</strong>
 <strong><svg viewBox="0 0 26 26"><path d="M13 1 25 13 13 25 1 13Z M8 6l10 10M13 11v8"/><circle cx="13" cy="11" r="1.6"/><circle cx="13" cy="19" r="1.6"/><circle cx="18" cy="16" r="1.6"/></svg>Git</strong>
-</section>
-<section id="projects" class="block">
-<div class="label">01 / Portfolio</div><h2>Selected projects<span>.</span></h2>
-<div class="grid">
-<article id="gameon"><div class="art game"><div class="screen"><small>GAME<span>ON</span>　 /　 TOURNAMENTS</small><h3>Squad <br>Showdown</h3><small>BGMI　 /　 ERANGEL</small><div class="bar"></div></div></div>
-<h3>GameOn Esports</h3><p>I built a tournament platform where BGMI squads can register, find their room details and follow live standings. Organizers manage slots and publish results.</p><small>Next.js · Node.js · Socket.IO · MongoDB</small><a href="https://github.com/vivekbadgujar/GameOn">View code ↗</a></article>
-<article id="analytics"><div class="art data"><div class="screen"><small>▥　 EXCEL ANALYTICS</small><h3>Sales overview</h3><div class="chart"></div></div></div>
-<h3>Excel Analytics</h3><p>During my Zidio internship, I worked on a dashboard that turns uploaded spreadsheets into interactive charts and generates summaries with the OpenAI API.</p><small>React · Express · MongoDB · OpenAI API</small><a href="https://github.com/vivekbadgujar/My-Excel-Platform">View code ↗</a></article>
-<article><div class="art om"><div class="screen"><small>◉　 OM FINANCE</small><h3>Monthly EMI</h3><b>₹ 12,540</b><div class="bar"></div></div></div>
-<h3>Om Finance</h3><p>I built a mobile app for my father’s loan consultancy to track expenses and calculate EMIs. I also built the website where clients can explore loan options.</p><small>Next.js · Firebase · Capacitor</small><div class="omlinks"><a href="https://github.com/vivekbadgujar/OM-FINANCE">View code ↗</a><a href="https://om-finance-web.netlify.app">Website ↗</a></div></article>
-</div></section>
-<section id="experience" class="block"><div class="label">02 / Career</div><h2>Experience<span>.</span></h2>
+</div>
+<section id="experience" class="block"><div class="label">01 / Career</div><h2>Experience<span>.</span></h2>
 <div class="row"><small>Jun – Aug 2026</small><h3>Radhe Infotech</h3><div>Data Analytics Intern<p>Prepared data for analysis and worked on reports and visualizations during a two-month, on-site internship.</p></div></div>
 <div class="row"><small>Jun – Aug 2025</small><h3>Zidio Development</h3><div>Web Development Intern<p>Built spreadsheet upload and visualization features for Excel Analytics using React and Node.js.</p></div></div>
 <div class="row"><small>Jun – Jul 2025</small><h3>Prodigy InfoTech</h3><div>Generative AI Intern<p>Practiced prompt engineering through guided generative AI projects.</p></div></div></section>
-<section id="about" class="block"><div class="label">03 / Background</div><h2>About me<span>.</span></h2>
+<section id="projects" class="block"><div class="label">02 / Portfolio</div><h2>Selected projects<span>.</span></h2><div class="jump"><a href="#gameon">GameOn ↘</a><a href="#analytics">Excel Analytics ↘</a><a href="#finance">Om Finance ↘</a></div><article class="case" id="gameon"><div><div class="label">01 / Full-stack · Esports</div><h3>GameOn Esports</h3><p>I built a tournament platform where BGMI squads can register, find their room details and follow live standings. Organizers manage slots and publish results.</p><small>Next.js · Node.js · Socket.IO · MongoDB</small><a href="https://github.com/vivekbadgujar/GameOn">View code ↗</a></div><div class="demo"><small>Squad lobby · Demo</small><h3>GameOn Open</h3><p id="spots"></p><div id="slots"></div><button id="join">Join as a squad</button></div></article>
+<article class="case" id="analytics"><div><div class="label">02 / Data visualization</div><h3>Excel Analytics</h3><p>During my Zidio internship, I worked on a dashboard that turns uploaded spreadsheets into interactive charts and generates summaries with the OpenAI API.</p><small>React · Express · MongoDB · OpenAI API</small><a href="https://github.com/vivekbadgujar/My-Excel-Platform">View code ↗</a></div><div class="demo"><small>Sample dataset · Jan–Jun</small><h3 id="total"></h3><div class="choices"><button aria-pressed="true">Sales</button><button aria-pressed="false">Orders</button></div><div id="bars"></div></div></article>
+<article class="case" id="finance"><div><div class="label">03 / Mobile · Finance</div><h3>Om Finance</h3><p>I built a mobile app for my father’s loan consultancy to track expenses and calculate EMIs. I also built the website where clients can explore loan options.</p><small>Next.js · Firebase · Capacitor</small><div class="omlinks"><a href="https://github.com/vivekbadgujar/OM-FINANCE">View code ↗</a><a href="https://om-finance-web.netlify.app">Website ↗</a></div></div><div class="demo"><small>EMI calculator · Demo</small><h3 id="emi"></h3><label for="loan">Loan amount <output id="amount"></output></label><input id="loan" type="range" min="50000" max="1000000" value="300000" step="25000"><p>Illustration at 10% annual interest over 36 months.</p></div></article></section><section id="skills" class="block"><div class="label">03 / Toolkit</div><h2>Skills<span>.</span></h2>
+<div class="skillset"><details name="toolkit" open><summary>Development</summary><div><b>React · Next.js · JavaScript · Tailwind CSS</b><p>I built player registration and match lobbies for GameOn.</p><a href="#gameon">See project ↗</a></div></details><details name="toolkit" ><summary>Data analytics</summary><div><b>Python · pandas · NumPy · SQL</b><p>I worked on turning spreadsheet data into charts and summaries.</p><a href="#analytics">See project ↗</a></div></details><details name="toolkit" ><summary>Backend</summary><div><b>Node.js · Express · MongoDB · Socket.IO</b><p>I use real-time updates to keep tournament standings in sync.</p><a href="#gameon">See project ↗</a></div></details><details name="toolkit" ><summary>Mobile</summary><div><b>Capacitor · Firebase · Progressive Web Apps</b><p>I packaged a finance dashboard as an Android app.</p><a href="#finance">See project ↗</a></div></details></div></section><section id="about" class="block"><div class="label">04 / Background</div><h2>About me<span>.</span></h2>
 <div class="bio">
 <div class="portrait"><img src="vivek-blazer.jpg" alt="Vivek Badgujar" width="1327" height="1536" loading="lazy"></div>
 <div class="summary">
@@ -96,7 +113,7 @@
 </div>
 </div>
 <div class="cv-action"><a id="resume" class="secondary" href="Vivek-Badgujar-CV.pdf" download>Download résumé ↓</a></div></section>
-<section id="contact" class="block"><div class="label">04 / Contact</div><h2>Let’s talk<span>.</span></h2>
+<section id="contact" class="block"><div class="label">05 / Contact</div><h2>Let’s talk<span>.</span></h2>
 <a class="email" href="mailto:vivekbadgujar321@gmail.com">vivekbadgujar321@gmail.com ↗</a> <button id="copy">Copy email</button>
 <footer><a href="https://github.com/vivekbadgujar">GitHub ↗</a><a href="https://www.linkedin.com/in/vivek-badgujar/">LinkedIn ↗</a><a href="https://wa.me/918488956724">WhatsApp ↗</a><a href="#hero">Top ↑</a></footer>
 </section></main></body></html>
