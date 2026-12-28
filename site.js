@@ -31,3 +31,11 @@ $('#copy').onclick=async()=>{
   }
   setTimeout(()=>$('#copy').textContent='Copy email',2000);
 };
+
+$('#scene').onclick=()=>{
+  const panel=$('#sculpture');
+  panel.hidden=!panel.hidden;
+  $('#hero').classList.toggle('interactive',!panel.hidden);
+  $('#scene').setAttribute('aria-pressed',!panel.hidden);
+  $('#scene').textContent=panel.hidden?'◇　3D view':'▧　Desk view';
+};
