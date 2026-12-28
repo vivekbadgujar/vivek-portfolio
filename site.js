@@ -52,7 +52,7 @@ const observer=new IntersectionObserver(entries=>{
     observer.unobserve(item.target);
   }
 },{rootMargin:'0px 0px -4% 0px'});
-document.querySelectorAll('.block>h2,.row,.case>div,.skillset,.portrait,.summary,.education>div,.stack').forEach(el=>observer.observe(el));
+document.querySelectorAll('.block>h2,.row,.case>div,.skillset,.portrait,.summary,.education>div,.tools,.tile').forEach(el=>observer.observe(el));
 
 let joined=false;
 function lobby(){
@@ -94,3 +94,53 @@ function payment(){
 }
 $('#loan').oninput=payment;
 payment();
+
+
+const dock=document.querySelector('.dock'),items=Array.from(dock.children);
+function lift(x,y){
+ const bounds=items.map(b=>b.getBoundingClientRect());
+ bounds.forEach((r,i)=>{
+ const b=items[i],dx=(x-r.left)/r.width-.5,dy=(y-r.top)/r.height-.5;
+ const strength=Math.exp(-1.45*dx*dx)*Math.max(0,1-Math.max(0,Math.abs(dy)-.5)*3);
+ b.style.setProperty('--s',1+.36*strength);
+ b.style.setProperty('--y',-36*strength+'%');
+ b.toggleAttribute('data-on',Math.abs(dx)<=.5&&Math.abs(dy)<=.55)
+ })
+}
+function reset(){lift(-500,-500)}
+function center(b){const r=b.getBoundingClientRect();lift(r.left+r.width/2,r.top+r.height/2)}
+for(const ev of ['pointermove','pointerdown'])dock.addEventListener(ev,e=>lift(e.clientX,e.clientY))
+dock.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')reset()})
+dock.addEventListener('focusout',reset);
+items.forEach(b=>{b.onfocus=b.onclick=()=>center(b)})
+document.addEventListener('pointerdown',e=>{if(!dock.contains(e.target))reset()})
+dock.addEventListener('keydown',e=>{
+ const start=items.indexOf(e.target);
+ if(start<0)return;
+ const cols=getComputedStyle(dock).gridTemplateColumns.split(' ').length;
+ const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key];
+ if(!step)return;
+ e.preventDefault();
+ items[(start+step+items.length)%items.length].focus()
+})
+
+const motionOK=matchMedia('(prefers-reduced-motion:no-preference)');
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)');
+document.querySelectorAll('.tile,.demo').forEach(card=>{
+  let frame=0;
+  card.addEventListener('pointermove',e=>{
+    if(!motionOK.matches||!hoverOK.matches)return;
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(()=>{
+      const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--mx',x*100+'%');
+      card.style.setProperty('--my',y*100+'%');
+      card.style.setProperty('--rx',(0.5-y)*6+'deg');
+      card.style.setProperty('--ry',(x-.5)*6+'deg');
+    });
+  });
+  card.addEventListener('pointerleave',()=>{
+    cancelAnimationFrame(frame);
+    for(const key of ['--rx','--ry','--mx','--my'])card.style.removeProperty(key);
+  });
+});
