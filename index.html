@@ -12,6 +12,7 @@
 <script defer src="sculpture.js"></script>
 </head>
 <body>
+<div class="news"><div class="ticker" aria-hidden="true"><div><b>Full-stack</b> GameOn Esports　 •　 <b>Data analytics</b> Excel Analytics　 •　 <b>Mobile</b> Om Finance　 •　 <b>Internship</b> Radhe Infotech　 •　 <b>Web development</b> Zidio Development　 •　 <b>Full-stack</b> GameOn Esports　 •　 <b>Data analytics</b> Excel Analytics　 •　 <b>Mobile</b> Om Finance　 •　 <b>Internship</b> Radhe Infotech　 •　 <b>Web development</b> Zidio Development　 •　 <b>Full-stack</b> GameOn Esports　 •　 <b>Data analytics</b> Excel Analytics　 •　 <b>Mobile</b> Om Finance　 •　 <b>Internship</b> Radhe Infotech　 •　 <b>Web development</b> Zidio Development　 •　 </div></div><button id="hold" aria-label="Pause scrolling highlights">Ⅱ</button></div>
 <header><div id="readProgress" aria-hidden="true"></div><nav class="wrap">
 <a class="brand" href="#hero" aria-label="Vivek Badgujar home"><img src="mark.svg" alt="" width="52" height="40">Vivek Badgujar</a>
 <div id="links"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a></div>
@@ -19,16 +20,43 @@
 <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation">☰</button>
 </nav></header>
 <main class="wrap">
-<section id="hero">
+<section id="hero"><div class="desk" aria-hidden="true">
+<svg viewBox="0 0 550 310" preserveAspectRatio="xMidYMid slice">
+<image href="studio.webp" width="550" height="310" preserveAspectRatio="none"/>
+<path d="M341 79L508 81L493 195L319 182Z" fill="#0b1525"/>
+<g transform="matrix(1 .046 -.174 1 342 80)" font-family="Consolas, monospace" font-size="5.1" fill="#d5e6ff">
+<path d="M0 0H164V8H0Z" fill="#203148"/>
+<text x="4" y="5.5" font-size="4" fill="#ffc67b">●  ●  ●　　analytics.py　　　×</text>
+<text x="83" y="5.5" font-size="4" fill="#a9bada">matches.csv</text>
+<text x="3" y="16" xml:space="preserve"><tspan fill="#65819b">1</tspan><tspan x="15"><tspan fill="#da9efe">import</tspan> pandas <tspan fill="#da9efe">as</tspan> pd</tspan></text>
+<text x="3" y="22.3" xml:space="preserve"><tspan fill="#65819b">2</tspan><tspan x="15"></tspan></text>
+<text x="3" y="28.6" xml:space="preserve"><tspan fill="#65819b">3</tspan><tspan x="15"><tspan fill="#7fb0c9"># Explore tournament results</tspan></tspan></text>
+<text x="3" y="34.9" xml:space="preserve"><tspan fill="#65819b">4</tspan><tspan x="15"><tspan fill="#da9efe">def</tspan> <tspan fill="#ffd187">rank_teams</tspan>(matches):</tspan></text>
+<text x="3" y="41.2" xml:space="preserve"><tspan fill="#65819b">5</tspan><tspan x="15">    totals = matches.groupby(<tspan fill="#8be2bf">"team"</tspan>)</tspan></text>
+<text x="3" y="47.5" xml:space="preserve"><tspan fill="#65819b">6</tspan><tspan x="15">    scores = totals.points.sum()</tspan></text>
+<text x="3" y="53.8" xml:space="preserve"><tspan fill="#65819b">7</tspan><tspan x="15">    <tspan fill="#da9efe">return</tspan> scores.nlargest(<tspan fill="#ffa678">5</tspan>)</tspan></text>
+<text x="3" y="60.1" xml:space="preserve"><tspan fill="#65819b">8</tspan><tspan x="15"></tspan></text>
+<text x="3" y="66.4" xml:space="preserve"><tspan fill="#65819b">9</tspan><tspan x="15">df = pd.read_csv(<tspan fill="#8be2bf">"matches.csv"</tspan>)</tspan></text>
+<text x="3" y="72.69999999999999" xml:space="preserve"><tspan fill="#65819b">10</tspan><tspan x="15">leaders = rank_teams(df)</tspan></text>
+<text x="3" y="79" xml:space="preserve"><tspan fill="#65819b">11</tspan><tspan x="15"><tspan fill="#ffd187">print</tspan>(leaders)</tspan></text>
+<path d="M57 74v6" stroke="#ffd577" stroke-width="1" class="cursor"/>
+<path d="M0 83H164" stroke="#354d67" stroke-width=".6"/>
+<text x="5" y="90" font-size="4" fill="#94acbe">TERMINAL</text>
+<text x="5" y="98" fill="#71e1b6">❯ python analytics.py</text>
+<g fill="#76bffd"><rect class="signal" style="animation-delay:-0s" x="113" y="96.92" width="3" height="2.08"/><rect class="signal" style="animation-delay:-0.31s" x="118" y="95.36" width="3" height="3.64"/><rect class="signal" style="animation-delay:-0.62s" x="123" y="92.76" width="3" height="6.24"/><rect class="signal" style="animation-delay:-0.9299999999999999s" x="128" y="94.84" width="3" height="4.16"/><rect class="signal" style="animation-delay:-1.24s" x="133" y="91.2" width="3" height="7.800000000000001"/><rect class="signal" style="animation-delay:-1.55s" x="138" y="93.8" width="3" height="5.2"/><rect class="signal" style="animation-delay:-1.8599999999999999s" x="143" y="90.16" width="3" height="8.84"/><rect class="signal" style="animation-delay:-2.17s" x="148" y="87.56" width="3" height="11.440000000000001"/><rect class="signal" style="animation-delay:-2.48s" x="153" y="90.68" width="3" height="8.32"/><rect class="signal" style="animation-delay:-2.79s" x="158" y="86" width="3" height="13"/></g>
+</g></svg></div>
 <div class="intro">
-<div class="location">Ahmedabad, India</div>
+<div class="label status">B.Tech CSE · Ahmedabad, India</div>
 <h1>Vivek Badgujar<span>.</span></h1>
-<h2>Full-stack developer &amp; founder of <a href="#gameon">GameOn Esports</a></h2>
-<p>I build tools for tournament organizers, finance teams and data analysts. I’m also studying machine learning at Indus University.</p>
-<div class="actions"><a class="primary" href="#projects">View projects <b>↘</b></a><a class="secondary" href="Vivek-Badgujar-CV.pdf" download><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v6h5M9 13h6M9 17h4"/></svg>Download résumé</a></div>
-<div class="socials"><a href="https://github.com/vivekbadgujar">GitHub ↗</a><a href="https://www.linkedin.com/in/vivek-badgujar/">LinkedIn ↗</a><a href="mailto:vivekbadgujar321@gmail.com">Email ↗</a></div>
+<h2>Full-stack developer.<br><span>Aspiring AI/ML engineer.</span></h2>
+<p>I founded GameOn Esports and build tools for finance and data analysis. At Indus University, I’m exploring machine learning with Python.</p>
+<div class="actions"><a class="primary" href="#projects">Explore my work <b>↘</b></a><a class="secondary" href="Vivek-Badgujar-CV.pdf" download><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v6h5M9 13h6M9 17h4"/></svg>Download résumé</a></div>
+<div class="featured">
+<a href="#gameon"><small>Esports · Full-stack</small>GameOn ↗</a>
+<a href="#analytics"><small>Data · Visualization</small>Excel Analytics ↗</a>
 </div>
-<button id="scene" aria-pressed="false" aria-controls="sculpture">◇　Explore 3D</button>
+</div>
+<button id="scene" aria-pressed="false" aria-controls="sculpture">◇　3D view</button>
 <figure id="sculpture" hidden>
 <canvas aria-label="A rotating three-dimensional sculpture made of cyan and violet dots. Drag to rotate."></canvas>
 <div class="marks" aria-hidden="true">+<i>+</i></div>

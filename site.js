@@ -37,8 +37,27 @@ $('#scene').onclick=()=>{
   panel.hidden=!panel.hidden;
   $('#hero').classList.toggle('interactive',!panel.hidden);
   $('#scene').setAttribute('aria-pressed',!panel.hidden);
-  $('#scene').textContent=panel.hidden?'◇　Explore 3D':'←　Back to intro';
+  $('#scene').textContent=panel.hidden?'◇　3D view':'▧　Desk view';
 };
+
+const compact=matchMedia('(max-width:760px)');
+function positionDesk(){
+  $('.desk svg').setAttribute('preserveAspectRatio',compact.matches?'xMaxYMid slice':'xMidYMid slice');
+}
+compact.addEventListener('change',positionDesk);
+positionDesk();
+$('#hold').onclick=()=>{
+  const paused=$('.news').classList.toggle('paused');
+  $('#hold').textContent=paused?'▷':'Ⅱ';
+  $('#hold').setAttribute('aria-label',paused?'Play scrolling highlights':'Pause scrolling highlights');
+};
+const observer=new IntersectionObserver(entries=>{
+  for(const item of entries) if(item.isIntersecting){
+    item.target.classList.add('arrived');
+    observer.unobserve(item.target);
+  }
+},{rootMargin:'0px 0px -4% 0px'});
+document.querySelectorAll('.block>h2,.row,.case>div,.skillset,.portrait,.summary,.education>div,.tools,.tile,.railhead').forEach(el=>observer.observe(el));
 
 let joined=false;
 function lobby(){
