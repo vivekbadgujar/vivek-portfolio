@@ -39,7 +39,7 @@ function draw(){
   for(const [x,y,z,l] of points){
     const X=x*A-z*B,Z=x*B+z*A,Y=y*C-Z*D,depth=y*D+Z*C;
     const t=(depth+3)/6,k=s*(1+depth*.035),d=Math.max(1,s*(.009+t*.012));
-    ctx.fillStyle=t>.69?'#ff8841':t>.5?'#ff5315':'#fa3607';
+    ctx.fillStyle=t>.69?'#58ddff':t>.5?'#6853e2':'#5426cf';
     ctx.globalAlpha=(.18+.81*t)*l;
     ctx.fillRect(w*.5+X*k,h*.49-Y*k,d,d);
   }

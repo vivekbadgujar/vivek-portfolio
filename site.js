@@ -37,7 +37,7 @@ $('#scene').onclick=()=>{
   panel.hidden=!panel.hidden;
   $('#hero').classList.toggle('interactive',!panel.hidden);
   $('#scene').setAttribute('aria-pressed',!panel.hidden);
-  $('#scene').textContent=panel.hidden?'◇　3D view':'▧　Portrait';
+  $('#scene').textContent=panel.hidden?'◇　3D view':'▧　Code view';
 };
 
 const observer=new IntersectionObserver(entries=>{
@@ -193,3 +193,23 @@ window.addEventListener('scroll',progress,{passive:true});
 window.addEventListener('resize',progress);
 progress();
 document.querySelectorAll('.row,.features li,#slots div,#bars div,.education li,.dock button,footer a').forEach(el=>el.style.setProperty('--order',Array.from(el.parentElement.children).indexOf(el)));
+
+const roleLine = $('#roleLine');
+const titles = ['Software Developer','Frontend Developer','Backend Developer','AI & ML Student','Data Analytics','GameOn Founder'];
+let roleIndex=0, roleTimer;
+function typeRole(erasing){
+  const title=titles[roleIndex];
+  const size=roleLine.textContent.length+(erasing?-1:1);
+  roleLine.textContent=title.slice(0,size);
+  if(!size) roleIndex=(roleIndex+1)%titles.length;
+  const full=size===title.length;
+  roleTimer=setTimeout(()=>typeRole(full || (erasing && size>0)),full?2350:!size?260:erasing?36:74);
+}
+function startRoles(){
+  clearTimeout(roleTimer);
+  roleIndex=0;
+  roleLine.textContent=titles[0];
+  if(motionOK.matches) roleTimer=setTimeout(()=>typeRole(true),2800);
+}
+motionOK.addEventListener('change',startRoles);
+startRoles();
