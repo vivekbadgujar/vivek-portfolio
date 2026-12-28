@@ -183,3 +183,26 @@ function progress(){
 window.addEventListener('scroll',progress,{passive:true});
 window.addEventListener('resize',progress);
 progress();
+
+const stage=$('.practice'), freeze=$('#freeze');
+const topicButtons=[...stage.querySelectorAll('.topics button')];
+const skillsCopy=[
+  ['Build', $('#focusCopy p').textContent],
+  ['Analyze', 'In Excel Analytics, I turn spreadsheet rows into charts so users can compare orders and sales by month.'],
+  ['Train', 'I’m learning to split data into training and test sets, fit models in Python and check how they perform on new examples.']
+];
+function focusSkill(index){
+  topicButtons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+  $('#focusCopy h2').firstChild.nodeValue=skillsCopy[index][0];
+  $('#focusCopy p').textContent=skillsCopy[index][1];
+  stage.dataset.topic=index;
+  if(motionOK.matches)$('#focusCopy').animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:280});
+}
+topicButtons.forEach((button,i)=>button.onclick=()=>focusSkill(i));
+freeze.onclick=()=>{
+  const stopped=stage.classList.toggle('frozen');
+  freeze.textContent=stopped?'▷':'Ⅱ';
+  freeze.title=stopped?'Play skills background':'Pause skills background';
+  freeze.setAttribute('aria-label',freeze.title);
+};
+new IntersectionObserver(([entry])=>stage.classList.toggle('visible',entry.isIntersecting)).observe(stage);
