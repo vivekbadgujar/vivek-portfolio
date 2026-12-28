@@ -37,16 +37,8 @@ $('#scene').onclick=()=>{
   panel.hidden=!panel.hidden;
   $('#hero').classList.toggle('interactive',!panel.hidden);
   $('#scene').setAttribute('aria-pressed',!panel.hidden);
-  $('#scene').textContent=panel.hidden?'◇　3D view':'▧　Code view';
+  $('#scene').textContent=panel.hidden?'◇　Explore 3D':'←　Back to intro';
 };
-
-const observer=new IntersectionObserver(entries=>{
-  for(const item of entries) if(item.isIntersecting){
-    item.target.classList.add('arrived');
-    observer.unobserve(item.target);
-  }
-},{rootMargin:'0px 0px -4% 0px'});
-document.querySelectorAll('.block>h2,.row,.case>div,.skillset,.portrait,.summary,.education>div,.tools,.tile,.railhead,.cv-action,footer,.email').forEach(el=>observer.observe(el));
 
 let joined=false;
 function lobby(){
@@ -119,26 +111,6 @@ dock.addEventListener('keydown',e=>{
 })
 
 const motionOK=matchMedia('(prefers-reduced-motion:no-preference)');
-const hoverOK=matchMedia('(hover:hover) and (pointer:fine)');
-document.querySelectorAll('.demo').forEach(card=>{
-  let frame=0;
-  card.addEventListener('pointermove',e=>{
-    if(!motionOK.matches||!hoverOK.matches)return;
-    cancelAnimationFrame(frame);
-    frame=requestAnimationFrame(()=>{
-      const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-      card.style.setProperty('--mx',x*100+'%');
-      card.style.setProperty('--my',y*100+'%');
-      card.style.setProperty('--rx',(0.5-y)*6+'deg');
-      card.style.setProperty('--ry',(x-.5)*6+'deg');
-    });
-  });
-  card.addEventListener('pointerleave',()=>{
-    cancelAnimationFrame(frame);
-    for(const key of ['--rx','--ry','--mx','--my'])card.style.removeProperty(key);
-  });
-});
-
 const rail=$('#rail'), cards=Array.from(rail.children), info=$('#projectInfo');
 function railMetrics(){
   const step=cards[1].offsetLeft-cards[0].offsetLeft;
@@ -172,7 +144,7 @@ rail.addEventListener('keydown',e=>{
 cards.forEach((card,i)=>{
   const open=card.querySelector('.openCard');
   open.setAttribute('aria-label','Details for '+card.querySelector('h3').textContent);
-  card.style.setProperty('--order',i%4);
+
   open.onclick=()=>{
     const body=card.querySelector('.tilebody').cloneNode(true);
     body.querySelector('h3').id='detailName';
@@ -192,24 +164,3 @@ function progress(){
 window.addEventListener('scroll',progress,{passive:true});
 window.addEventListener('resize',progress);
 progress();
-document.querySelectorAll('.row,.features li,#slots div,#bars div,.education li,.dock button,footer a').forEach(el=>el.style.setProperty('--order',Array.from(el.parentElement.children).indexOf(el)));
-
-const roleLine = $('#roleLine');
-const titles = ['Software Developer','Frontend Developer','Backend Developer','AI & ML Student','Data Analytics','GameOn Founder'];
-let roleIndex=0, roleTimer;
-function typeRole(erasing){
-  const title=titles[roleIndex];
-  const size=roleLine.textContent.length+(erasing?-1:1);
-  roleLine.textContent=title.slice(0,size);
-  if(!size) roleIndex=(roleIndex+1)%titles.length;
-  const full=size===title.length;
-  roleTimer=setTimeout(()=>typeRole(full || (erasing && size>0)),full?2350:!size?260:erasing?36:74);
-}
-function startRoles(){
-  clearTimeout(roleTimer);
-  roleIndex=0;
-  roleLine.textContent=titles[0];
-  if(motionOK.matches) roleTimer=setTimeout(()=>typeRole(true),2800);
-}
-motionOK.addEventListener('change',startRoles);
-startRoles();
