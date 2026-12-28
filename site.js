@@ -37,7 +37,7 @@ $('#scene').onclick=()=>{
   panel.hidden=!panel.hidden;
   $('#hero').classList.toggle('interactive',!panel.hidden);
   $('#scene').setAttribute('aria-pressed',!panel.hidden);
-  $('#scene').textContent=panel.hidden?'◇　3D view':'▧　Desk view';
+  $('#scene').textContent=panel.hidden?'◇　3D view':'▧　Portrait';
 };
 
 const observer=new IntersectionObserver(entries=>{
