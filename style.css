@@ -347,3 +347,15 @@ header{background:#080b17ed}
 .tile:hover .motion g{animation:drift 1.2s ease-in-out}
 }
 @media(prefers-reduced-motion:reduce){#hold{display:none}.news{padding:0}.dock img{transform:none}.tile:hover{translate:none}}
+
+@media(min-width:761px){
+#hero{min-height:clamp(575px,min(100svh - 106px,65vw),850px)}
+.desk{display:grid;place-items:center}
+.desk svg{max-height:60vw;max-width:220svh;mask-image:linear-gradient(transparent,#000 11% 90%,transparent)}
+}
+@media(min-width:761px) and (max-width:960px){
+.intro p{max-width:44vw}
+.actions a{padding:0 13px;gap:8px;font-size:14px}
+.featured a{padding:13px}
+#hero:before{background:linear-gradient(90deg,#080b17 0%,#080b17eb 29%,#080b17b0 45%,transparent 64%)}
+}
